@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Loan App</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a3a5c;
+  --primary-light:#e8f0fb;
+  --accent:#f97316;
+  --accent-light:#fff3e8;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warning:#ca8a04;
+  --warning-light:#fef9c3;
+  --danger:#dc2626;
+  --danger-light:#fee2e2;
+  --bg:#f4f6fa;
+  --card:#fff;
+  --text:#1a2035;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --radius:10px;
+  --shadow:0 1px 4px rgba(0,0,0,0.07);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{display:flex;flex-direction:column;min-height:100vh}
+header{background:var(--primary);color:#fff;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.logo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.3px}
+.logo i{font-size:20px;color:var(--accent)}
+nav{display:flex;gap:4px}
+.nav-btn{background:none;border:none;color:rgba(255,255,255,.7);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-btn.active{background:rgba(255,255,255,.18);color:#fff}
+.nav-btn i{font-size:16px}
+main{flex:1;padding:24px;max-width:1100px;margin:0 auto;width:100%}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:600;color:var(--primary);display:flex;align-items:center;gap:8px}
+.card-title i{font-size:17px}
+.card-body{padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{border:1.5px solid var(--border);border-radius:7px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:#fff;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+textarea{resize:vertical;min-height:60px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:7px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .15s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#142e4e}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#ea6800}
+.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary);background:var(--primary-light)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-danger{background:var(--danger);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:500}
+.badge-pending{background:var(--warning-light);color:var(--warning)}
+.badge-approved{background:var(--success-light);color:var(--success)}
+.badge-returned{background:var(--primary-light);color:var(--primary)}
+.badge-rejected{background:var(--danger-light);color:var(--danger)}
+.stat-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+.stat-value{font-size:26px;font-weight:600;color:var(--primary)}
+.stat-sub{font-size:12px;color:var(--muted)}
+.stat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid #f1f2f5;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f9fafb}
+.page{display:none}.page.active{display:block}
+.section-title{font-size:18px;font-weight:600;color:var(--primary);margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.alert{padding:12px 16px;border-radius:7px;font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.alert-success{background:var(--success-light);color:var(--success);border:1px solid #a7f3d0}
+.alert-error{background:var(--danger-light);color:var(--danger);border:1px solid #fca5a5}
+.alert-info{background:var(--primary-light);color:var(--primary);border:1px solid #bfdbfe}
+.config-section{background:var(--primary-light);border:1.5px solid #bfdbfe;border-radius:var(--radius);padding:16px;margin-bottom:20px}
+.config-title{font-size:13px;font-weight:600;color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.divider{height:1px;background:var(--border);margin:20px 0}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;background:var(--primary-light);color:var(--primary)}
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-state i{font-size:40px;margin-bottom:12px;opacity:.4}
+.chart-bar-wrap{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.chart-bar-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.chart-bar-label{width:80px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-bar-track{flex:1;height:18px;background:#f1f2f5;border-radius:4px;overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:4px;background:var(--primary);transition:width .5s ease}
+.chart-bar-val{width:30px;color:var(--text);font-weight:500}
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:#eef0f5;border-radius:8px;padding:4px}
+.tab{padding:7px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);border:none;background:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.tab.active{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:12px;width:90%;max-width:560px;box-shadow:0 8px 32px rgba(0,0,0,.15);overflow:hidden}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-body{padding:20px;max-height:70vh;overflow-y:auto}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.detail-row{display:flex;padding:8px 0;border-bottom:1px solid #f1f2f5;font-size:13px}
+.detail-row:last-child{border-bottom:none}
+.detail-key{width:140px;color:var(--muted);flex-shrink:0}
+.detail-val{font-weight:500;color:var(--text)}
+.progress-bar{height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px}
+@media print{
+  .app>header,.nav-btn,nav,main .card:not(.printable){display:none!important}
+  .printable{display:block!important;border:none;box-shadow:none}
+  .print-only{display:block!important}
+  body{background:#fff}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">
+    <i class="ti ti-truck"></i>
+    PT. Jakarta Prima Cranes — Vehicle Management
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('dashboard')" id="nav-dashboard"><i class="ti ti-dashboard"></i> Dashboard</button>
+    <button class="nav-btn" onclick="showPage('form')" id="nav-form"><i class="ti ti-plus"></i> Pengajuan</button>
+    <button class="nav-btn" onclick="showPage('history')" id="nav-history"><i class="ti ti-history"></i> Riwayat</button>
+    <button class="nav-btn" onclick="showPage('report')" id="nav-report"><i class="ti ti-chart-bar"></i> Laporan</button>
+    <button class="nav-btn" onclick="showPage('settings')" id="nav-settings"><i class="ti ti-settings"></i> Pengaturan</button>
+  </nav>
+</header>
+<main>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="section-title">Dashboard Kendaraan</div>
+  <div class="section-sub" id="dash-date">Memuat data...</div>
+  <div class="grid-4" style="margin-bottom:20px" id="stat-cards">
+    <div class="stat-card"><div class="stat-icon" style="background:#e8f0fb"><i class="ti ti-file-description" style="color:var(--primary)"></i></div><div class="stat-label">Total Pengajuan</div><div class="stat-value" id="s-total">0</div><div class="stat-sub">Bulan ini</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#fff3e8"><i class="ti ti-clock" style="color:var(--accent)"></i></div><div class="stat-label">Menunggu Approval</div><div class="stat-value" id="s-pending" style="color:var(--accent)">0</div><div class="stat-sub">Perlu ditindak</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--success-light)"><i class="ti ti-check" style="color:var(--success)"></i></div><div class="stat-label">Disetujui</div><div class="stat-value" id="s-approved" style="color:var(--success)">0</div><div class="stat-sub">Bulan ini</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#f1f2f5"><i class="ti ti-truck-return" style="color:var(--muted)"></i></div><div class="stat-label">Sudah Kembali</div><div class="stat-value" id="s-returned">0</div><div class="stat-sub">Bulan ini</div></div>
+  </div>
+  <div class="grid-2" style="gap:16px">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="ti ti-clock"></i> Pengajuan Terbaru</div><button class="btn btn-sm btn-outline" onclick="showPage('history')">Lihat Semua</button></div>
+      <div class="card-body" style="padding:0">
+        <table><thead><tr><th>Pemohon</th><th>Tujuan</th><th>Tanggal</th><th>Status</th></tr></thead>
+        <tbody id="recent-table"><tr><td colspan="4" class="empty-state" style="padding:30px;text-align:center;color:var(--muted)"><i class="ti ti-loader" style="display:block;font-size:24px;margin-bottom:8px;opacity:.4"></i>Memuat data...</td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="ti ti-users"></i> Top Peminjam</div></div>
+      <div class="card-body">
+        <div class="chart-bar-wrap" id="top-borrowers"><div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">Belum ada data</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM PENGAJUAN -->
+<div class="page" id="page-form">
+  <div class="section-title">Surat Permohonan Pemakaian Kendaraan</div>
+  <div class="section-sub">PT. Jakarta Prima Cranes — Pengajuan Digital</div>
+  <div id="form-alert"></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title"><i class="ti ti-user"></i> I. Data Peminjam</div></div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="form-group"><label>Nama Lengkap *</label><input type="text" id="f-nama" placeholder="Nama peminjam"></div>
+        <div class="form-group"><label>Jabatan *</label><input type="text" id="f-jabatan" placeholder="Jabatan"></div>
+        <div class="form-group"><label>Divisi *</label><select id="f-divisi"><option value="">Pilih Divisi</option><option>FA</option><option>HR</option><option>Operations</option><option>Project</option><option>Engineering</option><option>Sales</option><option>Management</option></select></div>
+        <div class="form-group"><label>No. HP</label><input type="text" id="f-hp" placeholder="0812-xxxx-xxxx"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-header"><div class="card-title"><i class="ti ti-map-pin"></i> II. Tujuan & Keperluan</div></div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="form-group"><label>Dari *</label><input type="text" id="f-dari" placeholder="Lokasi awal (mis: Kantor SPE)"></div>
+        <div class="form-group"><label>Ke *</label><input type="text" id="f-ke" placeholder="Tujuan perjalanan"></div>
+        <div class="form-group"><label>Tanggal & Jam Pinjam *</label><input type="datetime-local" id="f-tgl-pinjam"></div>
+        <div class="form-group"><label>Estimasi Tanggal & Jam Kembali *</label><input type="datetime-local" id="f-tgl-kembali"></div>
+        <div class="form-group" style="grid-column:1/-1"><label>Keperluan / Tujuan *</label><textarea id="f-keperluan" placeholder="Jelaskan keperluan penggunaan kendaraan..."></textarea></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-header"><div class="card-title"><i class="ti ti-car"></i> III. Kendaraan Yang Digunakan</div></div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="form-group"><label>Jenis Kendaraan *</label><select id="f-jenis"><option value="">Pilih Kendaraan</option><option>W/Dmax</option><option>Toyota Avanza</option><option>Toyota Kijang Innova</option><option>Mitsubishi Pajero</option><option>Bus</option><option>Truck</option></select></div>
+        <div class="form-group"><label>No. Polisi *</label><input type="text" id="f-nopol" placeholder="KT 8829 YZ"></div>
+        <div class="form-group"><label>Pengemudi *</label><input type="text" id="f-pengemudi" placeholder="Nama pengemudi"></div>
+        <div class="form-group"><label>KM Awal</label><input type="number" id="f-km-awal" placeholder="132609"></div>
+        <div class="form-group"><label>Posisi BBM Awal</label><select id="f-bbm-awal"><option>1/8</option><option>2/8</option><option>3/8</option><option>4/8 (Setengah)</option><option>5/8</option><option>6/8</option><option>7/8</option><option>Full (8/8)</option></select></div>
+        <div class="form-group"><label>Catatan Tambahan</label><input type="text" id="f-catatan" placeholder="Catatan khusus (opsional)"></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+    <button class="btn btn-outline" onclick="resetForm()"><i class="ti ti-refresh"></i> Reset</button>
+    <button class="btn btn-accent" onclick="previewForm()"><i class="ti ti-eye"></i> Preview & Cetak</button>
+    <button class="btn btn-primary" onclick="submitForm()" id="btn-submit"><i class="ti ti-send"></i> Kirim Pengajuan</button>
+  </div>
+</div>
+
+<!-- RIWAYAT -->
+<div class="page" id="page-history">
+  <div class="section-title">Riwayat Pengajuan</div>
+  <div class="section-sub">Semua pengajuan pemakaian kendaraan</div>
+  <div class="card">
+    <div class="card-header">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="text" id="search-input" placeholder="Cari nama, kendaraan, tujuan..." style="width:220px" oninput="filterHistory()">
+        <select id="filter-status" onchange="filterHistory()" style="width:140px"><option value="">Semua Status</option><option value="Pending">Pending</option><option value="Disetujui">Disetujui</option><option value="Sudah Kembali">Sudah Kembali</option><option value="Ditolak">Ditolak</option></select>
+        <button class="btn btn-outline btn-sm" onclick="loadHistory()"><i class="ti ti-refresh"></i> Refresh</button>
+      </div>
+      <button class="btn btn-accent btn-sm" onclick="showPage('form')"><i class="ti ti-plus"></i> Pengajuan Baru</button>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table id="history-table">
+        <thead><tr><th>No</th><th>Nama</th><th>Divisi</th><th>Kendaraan</th><th>Tujuan</th><th>Tgl Pinjam</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- LAPORAN -->
+<div class="page" id="page-report">
+  <div class="section-title">Laporan & Analitik</div>
+  <div class="section-sub">Tren penggunaan kendaraan perusahaan</div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('tab-freq',this)">Frekuensi Peminjaman</button>
+    <button class="tab" onclick="switchTab('tab-vehicle',this)">Per Kendaraan</button>
+    <button class="tab" onclick="switchTab('tab-km',this)">Jarak Tempuh</button>
+  </div>
+  <div id="tab-freq">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-users"></i> Peminjam Terbanyak</div></div>
+        <div class="card-body"><div class="chart-bar-wrap" id="report-borrower"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-building"></i> Per Divisi</div></div>
+        <div class="card-body"><div class="chart-bar-wrap" id="report-divisi"></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-header"><div class="card-title"><i class="ti ti-calendar-stats"></i> Tren Bulanan</div></div>
+      <div class="card-body"><div class="chart-bar-wrap" id="report-monthly"></div></div>
+    </div>
+  </div>
+  <div id="tab-vehicle" style="display:none">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="ti ti-car"></i> Frekuensi Per Kendaraan</div></div>
+      <div class="card-body"><div class="chart-bar-wrap" id="report-vehicle"></div></div>
+    </div>
+  </div>
+  <div id="tab-km" style="display:none">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="ti ti-road"></i> Total KM Per Kendaraan</div></div>
+      <div class="card-body"><div class="chart-bar-wrap" id="report-km"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="section-title">Pengaturan Koneksi</div>
+  <div class="section-sub">Konfigurasi Google Sheets & Apps Script</div>
+  <div class="config-section">
+    <div class="config-title"><i class="ti ti-info-circle"></i> Cara Setup Google Apps Script</div>
+    <ol style="font-size:13px;line-height:1.9;color:var(--primary);padding-left:18px">
+      <li>Buka <strong>Google Sheets</strong> baru, beri nama: <span class="tag">Vehicle Loan JPC</span></li>
+      <li>Klik <strong>Extensions → Apps Script</strong></li>
+      <li>Copy-paste kode Apps Script yang disediakan Claude</li>
+      <li>Klik <strong>Deploy → New Deployment → Web App</strong></li>
+      <li>Set <em>Execute as</em>: <strong>Me</strong>, <em>Who has access</em>: <strong>Anyone</strong></li>
+      <li>Copy <strong>Web App URL</strong> dan paste di bawah</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title"><i class="ti ti-link"></i> Konfigurasi URL</div></div>
+    <div class="card-body">
+      <div class="form-group" style="margin-bottom:12px">
+        <label>Google Apps Script Web App URL *</label>
+        <input type="url" id="cfg-url" placeholder="https://script.google.com/macros/s/xxxx/exec" style="font-family:'DM Mono',monospace;font-size:12px">
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label>Nama Sheet (default: Data)</label>
+        <input type="text" id="cfg-sheet" placeholder="Data" value="Data">
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-primary" onclick="saveConfig()"><i class="ti ti-device-floppy"></i> Simpan Konfigurasi</button>
+        <button class="btn btn-outline" onclick="testConnection()"><i class="ti ti-plug"></i> Test Koneksi</button>
+      </div>
+      <div id="config-status" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-header"><div class="card-title"><i class="ti ti-database"></i> Data Master Kendaraan</div></div>
+    <div class="card-body">
+      <div id="vehicle-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="new-vehicle-name" placeholder="Nama kendaraan" style="flex:1">
+        <input type="text" id="new-vehicle-nopol" placeholder="No. Polisi" style="width:140px">
+        <button class="btn btn-primary btn-sm" onclick="addVehicle()"><i class="ti ti-plus"></i> Tambah</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal-overlay" id="modal-overlay" style="display:none" onclick="closeModal(event)">
+  <div class="modal" id="modal-detail">
+    <div class="modal-header">
+      <div class="card-title" style="font-size:14px"><i class="ti ti-file-description"></i> Detail Pengajuan</div>
+      <button class="btn btn-sm btn-outline" onclick="closeModalBtn()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline btn-sm" onclick="closeModalBtn()">Tutup</button>
+      <button class="btn btn-accent btn-sm" onclick="printFromModal()"><i class="ti ti-printer"></i> Cetak PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT MODAL -->
+<div id="print-area" style="display:none"></div>
+
+<script>
+let CONFIG = {url:'',sheet:'Data'};
+let DATA = [];
+let currentDetail = null;
+let vehicles = [
+  {name:'W/Dmax',nopol:'KT 8829 YZ'},
+  {name:'Toyota Avanza',nopol:'KT 1234 AB'},
+  {name:'Innova',nopol:'KT 5678 CD'}
+];
+
+function initApp(){
+  const saved = localStorage.getItem('jpc_config');
+  if(saved){CONFIG=JSON.parse(saved);}
+  const savedV = localStorage.getItem('jpc_vehicles');
+  if(savedV){vehicles=JSON.parse(savedV);}
+  document.getElementById('cfg-url').value = CONFIG.url||'';
+  document.getElementById('cfg-sheet').value = CONFIG.sheet||'Data';
+  renderVehicleList();
+  updateVehicleOptions();
+  setDateNow();
+  loadDashboard();
+  loadHistory();
+}
+
+function setDateNow(){
+  const now = new Date();
+  const pad = n=>String(n).padStart(2,'0');
+  const dt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById('f-tgl-pinjam').value = dt;
+  document.getElementById('dash-date').textContent = now.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  if(id==='history')loadHistory();
+  if(id==='report')buildReport();
+  if(id==='dashboard')loadDashboard();
+}
+
+function switchTab(tabId, btn){
+  ['tab-freq','tab-vehicle','tab-km'].forEach(t=>document.getElementById(t).style.display='none');
+  document.getElementById(tabId).style.display='block';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// API CALLS
+async function apiGet(){
+  if(!CONFIG.url)return getMockData();
+  try{
+    const r = await fetch(CONFIG.url+'?action=get&sheet='+CONFIG.sheet);
+    const d = await r.json();
+    return d.data||[];
+  }catch(e){return getMockData();}
+}
+
+async function apiPost(row){
+  if(!CONFIG.url){
+    const mock = {id:'JPC-'+Date.now(),...row,status:'Pending',createdAt:new Date().toISOString()};
+    DATA.unshift(mock);
+    return {success:true,id:mock.id};
+  }
+  try{
+    const r = await fetch(CONFIG.url,{method:'POST',body:JSON.stringify({action:'add',sheet:CONFIG.sheet,data:row})});
+    return await r.json();
+  }catch(e){return{success:false,error:e.message};}
+}
+
+async function apiUpdate(id,updates){
+  if(!CONFIG.url){
+    const idx=DATA.findIndex(d=>d.id===id);
+    if(idx>=0)Object.assign(DATA[idx],updates);
+    return{success:true};
+  }
+  try{
+    const r = await fetch(CONFIG.url,{method:'POST',body:JSON.stringify({action:'update',sheet:CONFIG.sheet,id,data:updates})});
+    return await r.json();
+  }catch(e){return{success:false};}
+}
+
+function getMockData(){
+  if(DATA.length)return DATA;
+  const now=new Date();
+  DATA=[
+    {id:'JPC-001',nama:'Yoela Iskandar P.',jabatan:'Staff',divisi:'FA',dari:'Kantor SPE',ke:'Kota',tglPinjam:'2026-05-07T09:30',tglKembali:'2026-05-07T17:00',keperluan:'ATM',jenis:'W/Dmax',nopol:'KT 8829 YZ',pengemudi:'Knt',kmAwal:'132609',kmAkhir:'132750',bbmAwal:'4/8 (Setengah)',status:'Sudah Kembali',createdAt:'2026-05-07'},
+    {id:'JPC-002',nama:'Budi Santoso',jabatan:'Manager',divisi:'Operations',dari:'Kantor Pusat',ke:'Proyek Balikpapan',tglPinjam:'2026-05-08T08:00',tglKembali:'2026-05-08T18:00',keperluan:'Kunjungan proyek',jenis:'Toyota Avanza',nopol:'KT 1234 AB',pengemudi:'Agus',kmAwal:'45000',kmAkhir:'',bbmAwal:'Full (8/8)',status:'Sudah Kembali',createdAt:'2026-05-08'},
+    {id:'JPC-003',nama:'Sari Dewi',jabatan:'Staff',divisi:'HR',dari:'Kantor SPE',ke:'Dinas Tenaga Kerja',tglPinjam:'2026-05-09T10:00',tglKembali:'2026-05-09T14:00',keperluan:'Pengurusan dokumen karyawan',jenis:'W/Dmax',nopol:'KT 8829 YZ',pengemudi:'Knt',kmAwal:'132750',kmAkhir:'',bbmAwal:'6/8',status:'Disetujui',createdAt:'2026-05-09'},
+    {id:'JPC-004',nama:'Ahmad Fauzi',jabatan:'Engineer',divisi:'Engineering',dari:'Workshop',ke:'Pelabuhan Samarinda',tglPinjam:'2026-05-10T07:00',tglKembali:'2026-05-10T16:00',keperluan:'Penjemputan spare part crane',jenis:'Truck',nopol:'KT 5678 CD',pengemudi:'Roni',kmAwal:'78200',kmAkhir:'',bbmAwal:'Full (8/8)',status:'Pending',createdAt:'2026-05-10'},
+    {id:'JPC-005',nama:'Yoela Iskandar P.',jabatan:'Staff',divisi:'FA',dari:'Kantor SPE',ke:'Bank BCA',tglPinjam:'2026-05-06T13:00',tglKembali:'2026-05-06T15:00',keperluan:'Setor tunai perusahaan',jenis:'W/Dmax',nopol:'KT 8829 YZ',pengemudi:'Knt',kmAwal:'132500',kmAkhir:'132609',bbmAwal:'4/8 (Setengah)',status:'Sudah Kembali',createdAt:'2026-05-06'},
+  ];
+  return DATA;
+}
+
+// DASHBOARD
+async function loadDashboard(){
+  const data = await apiGet();
+  DATA = data;
+  const thisMonth = new Date().getMonth();
+  const monthly = data.filter(d=>{const dt=new Date(d.createdAt||d.tglPinjam);return dt.getMonth()===thisMonth;});
+  document.getElementById('s-total').textContent = monthly.length;
+  document.getElementById('s-pending').textContent = data.filter(d=>d.status==='Pending').length;
+  document.getElementById('s-approved').textContent = data.filter(d=>d.status==='Disetujui').length;
+  document.getElementById('s-returned').textContent = monthly.filter(d=>d.status==='Sudah Kembali').length;
+  const recent = data.slice(0,5);
+  document.getElementById('recent-table').innerHTML = recent.length?recent.map(r=>`<tr>
+    <td><strong>${r.nama}</strong></td>
+    <td>${r.dari} → ${r.ke}</td>
+    <td>${formatDate(r.tglPinjam)}</td>
+    <td><span class="badge ${badgeClass(r.status)}">${r.status}</span></td>
+  </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">Belum ada data</td></tr>';
+  buildTopBorrowers(data,'top-borrowers');
+}
+
+function buildTopBorrowers(data,elId){
+  const freq={};
+  data.forEach(d=>{freq[d.nama]=(freq[d.nama]||0)+1;});
+  const sorted=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const max=sorted[0]?sorted[0][1]:1;
+  document.getElementById(elId).innerHTML=sorted.map(([name,count])=>`
+    <div class="chart-bar-row">
+      <div class="chart-bar-label" title="${name}">${name.split(' ').slice(0,2).join(' ')}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${Math.round(count/max*100)}%"></div></div>
+      <div class="chart-bar-val">${count}x</div>
+    </div>`).join('')||'<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">Belum ada data</div>';
+}
+
+// HISTORY
+async function loadHistory(){
+  const data = await apiGet();
+  DATA = data;
+  renderHistory(data);
+}
+
+function renderHistory(data){
+  document.getElementById('history-body').innerHTML = data.length?data.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><strong>${r.nama}</strong><br><small style="color:var(--muted)">${r.jabatan}</small></td>
+    <td><span class="tag">${r.divisi}</span></td>
+    <td>${r.jenis}<br><small style="color:var(--muted);font-family:'DM Mono',monospace">${r.nopol}</small></td>
+    <td>${r.ke}</td>
+    <td>${formatDate(r.tglPinjam)}</td>
+    <td><span class="badge ${badgeClass(r.status)}">${r.status}</span></td>
+    <td>
+      <button class="btn btn-sm btn-outline" onclick="showDetail('${r.id}')" title="Detail"><i class="ti ti-eye"></i></button>
+      ${r.status==='Pending'?`<button class="btn btn-sm btn-primary" onclick="approveRecord('${r.id}')" title="Setujui"><i class="ti ti-check"></i></button><button class="btn btn-sm btn-danger" onclick="rejectRecord('${r.id}')" title="Tolak"><i class="ti ti-x"></i></button>`:''}
+      ${r.status==='Disetujui'?`<button class="btn btn-sm btn-outline" onclick="markReturned('${r.id}')" title="Tandai Kembali"><i class="ti ti-truck-return"></i></button>`:''}
+    </td>
+  </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px">Belum ada data pengajuan</td></tr>';
+}
+
+function filterHistory(){
+  const q=document.getElementById('search-input').value.toLowerCase();
+  const s=document.getElementById('filter-status').value;
+  const filtered=DATA.filter(d=>{
+    const match=(!q||d.nama.toLowerCase().includes(q)||d.ke.toLowerCase().includes(q)||d.jenis.toLowerCase().includes(q)||d.nopol.toLowerCase().includes(q));
+    const statusMatch=(!s||d.status===s);
+    return match&&statusMatch;
+  });
+  renderHistory(filtered);
+}
+
+// FORM SUBMIT
+function validateForm(){
+  const required=['f-nama','f-jabatan','f-divisi','f-dari','f-ke','f-tgl-pinjam','f-tgl-kembali','f-keperluan','f-jenis','f-nopol','f-pengemudi'];
+  for(const id of required){
+    const el=document.getElementById(id);
+    if(!el.value.trim()){el.focus();el.style.borderColor='var(--danger)';return false;}
+    el.style.borderColor='';
+  }
+  return true;
+}
+
+async function submitForm(){
+  if(!validateForm()){
+    showAlert('form-alert','Lengkapi semua field yang wajib diisi (*)','error');
+    return;
+  }
+  const btn=document.getElementById('btn-submit');
+  btn.disabled=true;btn.innerHTML='<i class="ti ti-loader"></i> Mengirim...';
+  const row={
+    nama:v('f-nama'),jabatan:v('f-jabatan'),divisi:v('f-divisi'),hp:v('f-hp'),
+    dari:v('f-dari'),ke:v('f-ke'),tglPinjam:v('f-tgl-pinjam'),tglKembali:v('f-tgl-kembali'),keperluan:v('f-keperluan'),
+    jenis:v('f-jenis'),nopol:v('f-nopol'),pengemudi:v('f-pengemudi'),kmAwal:v('f-km-awal'),
+    bbmAwal:v('f-bbm-awal'),catatan:v('f-catatan'),status:'Pending',
+    createdAt:new Date().toISOString()
+  };
+  const res = await apiPost(row);
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-send"></i> Kirim Pengajuan';
+  if(res.success!==false){
+    showAlert('form-alert','Pengajuan berhasil dikirim! ID: '+(res.id||'OK'),'success');
+    resetForm();
+  }else{
+    showAlert('form-alert','Gagal mengirim: '+(res.error||'Cek koneksi'),'error');
+  }
+}
+
+function v(id){return document.getElementById(id).value;}
+
+function resetForm(){
+  ['f-nama','f-jabatan','f-hp','f-dari','f-ke','f-keperluan','f-nopol','f-pengemudi','f-km-awal','f-catatan'].forEach(id=>document.getElementById(id).value='');
+  ['f-divisi','f-jenis'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  setDateNow();
+}
+
+function previewForm(){
+  if(!validateForm()){showAlert('form-alert','Lengkapi field wajib dulu','error');return;}
+  const data={nama:v('f-nama'),jabatan:v('f-jabatan'),divisi:v('f-divisi'),dari:v('f-dari'),ke:v('f-ke'),tglPinjam:v('f-tgl-pinjam'),tglKembali:v('f-tgl-kembali'),keperluan:v('f-keperluan'),jenis:v('f-jenis'),nopol:v('f-nopol'),pengemudi:v('f-pengemudi'),kmAwal:v('f-km-awal'),bbmAwal:v('f-bbm-awal')};
+  openPrintWindow(data);
+}
+
+function openPrintWindow(data){
+  const w=window.open('','_blank','width=800,height=900');
+  w.document.write(getPrintHTML(data));
+  w.document.close();
+  w.focus();
+  setTimeout(()=>w.print(),400);
+}
+
+function getPrintHTML(d){
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Surat Permohonan Kendaraan</title>
+<style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;padding:20px;font-size:13px}
+h2{text-align:center;font-size:16px;margin-bottom:2px}
+.sub{text-align:center;margin-bottom:20px;font-size:13px}
+.no{text-align:center;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}
+td{padding:5px 8px;vertical-align:top}
+.section{font-weight:bold;margin:14px 0 6px}
+.field{border-bottom:1px solid #333;min-height:20px;display:inline-block;min-width:200px}
+.sig-table td{text-align:center;padding:12px 20px;width:33%}
+.sig-box{height:60px;border-bottom:1px solid #333;margin-top:8px}
+@media print{body{margin:20px auto}}</style></head>
+<body>
+<h2>PT. JAKARTA PRIMA CRANES</h2>
+<div class="sub">Surat Permohonan Pemakaian Kendaraan Inventaris Perusahaan</div>
+<div class="no">No. : _______________</div>
+<div class="section">I. Data Peminjam</div>
+<table><tr><td width="120">a. Nama</td><td>: <span class="field">${d.nama}</span></td></tr>
+<tr><td>b. Jabatan</td><td>: <span class="field">${d.jabatan}</span> &nbsp;&nbsp; Divisi : <span class="field">${d.divisi}</span></td></tr></table>
+<div class="section">II. Tujuan / Keperluan</div>
+<table><tr><td width="120">a. Dari</td><td>: <span class="field">${d.dari}</span> &nbsp;&nbsp; Ke : <span class="field">${d.ke}</span></td></tr>
+<tr><td>b. Tgl/Jam Pinjam</td><td>: <span class="field">${formatDate(d.tglPinjam)}</span></td></tr>
+<tr><td>c. Tgl/Jam Kembali</td><td>: <span class="field">${formatDate(d.tglKembali)}</span></td></tr>
+<tr><td>d. Keperluan</td><td>: <span class="field">${d.keperluan}</span></td></tr></table>
+<div class="section">III. Kendaraan Yang Digunakan</div>
+<table><tr><td width="120">a. Jenis</td><td>: <span class="field">${d.jenis}</span> &nbsp;&nbsp; Pengemudi : <span class="field">${d.pengemudi}</span></td></tr>
+<tr><td>b. Nopol</td><td>: <span class="field">${d.nopol}</span></td></tr>
+<tr><td>c. KM Awal</td><td>: <span class="field">${d.kmAwal||'____'}</span> &nbsp;&nbsp; KM Akhir : <span class="field">___________</span></td></tr>
+<tr><td>d. Posisi BBM</td><td>: Awal: <span class="field">${d.bbmAwal}</span> &nbsp;&nbsp; Akhir : <span class="field">___________</span></td></tr></table>
+<br>
+<table class="sig-table"><tr>
+<td>Pemohon<div class="sig-box"></div><br>${d.nama}</td>
+<td>Mengetahui Atasan<div class="sig-box"></div><br>(Nama Jelas)</td>
+<td>Menyetujui<div class="sig-box"></div><br>(Nama Jelas)</td>
+</tr></table>
+<div style="text-align:right;font-size:11px;color:#999;margin-top:20px">Dicetak: ${new Date().toLocaleString('id-ID')}</div>
+</body></html>`;
+}
+
+// DETAIL MODAL
+function showDetail(id){
+  const d=DATA.find(r=>r.id===id);
+  if(!d)return;
+  currentDetail=d;
+  document.getElementById('modal-body').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><strong style="font-size:14px">${d.nama}</strong><br><small style="color:var(--muted)">${d.jabatan} — ${d.divisi}</small></div>
+      <span class="badge ${badgeClass(d.status)}">${d.status}</span>
+    </div>
+    <div class="detail-row"><div class="detail-key">ID Pengajuan</div><div class="detail-val" style="font-family:'DM Mono',monospace;font-size:12px">${d.id}</div></div>
+    <div class="detail-row"><div class="detail-key">Perjalanan</div><div class="detail-val">${d.dari} → ${d.ke}</div></div>
+    <div class="detail-row"><div class="detail-key">Keperluan</div><div class="detail-val">${d.keperluan}</div></div>
+    <div class="detail-row"><div class="detail-key">Tanggal Pinjam</div><div class="detail-val">${formatDate(d.tglPinjam)}</div></div>
+    <div class="detail-row"><div class="detail-key">Est. Kembali</div><div class="detail-val">${formatDate(d.tglKembali)}</div></div>
+    <div class="detail-row"><div class="detail-key">Kendaraan</div><div class="detail-val">${d.jenis} (${d.nopol})</div></div>
+    <div class="detail-row"><div class="detail-key">Pengemudi</div><div class="detail-val">${d.pengemudi}</div></div>
+    <div class="detail-row"><div class="detail-key">KM Awal / Akhir</div><div class="detail-val">${d.kmAwal||'-'} / ${d.kmAkhir||'-'}</div></div>
+    <div class="detail-row"><div class="detail-key">Posisi BBM</div><div class="detail-val">Awal: ${d.bbmAwal||'-'} / Akhir: ${d.bbmAkhir||'-'}</div></div>
+    ${d.catatan?`<div class="detail-row"><div class="detail-key">Catatan</div><div class="detail-val">${d.catatan}</div></div>`:''}
+    ${d.status==='Pending'?`<div style="margin-top:14px;display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" onclick="approveRecord('${d.id}');closeModalBtn()"><i class="ti ti-check"></i> Setujui</button>
+      <button class="btn btn-danger btn-sm" onclick="rejectRecord('${d.id}');closeModalBtn()"><i class="ti ti-x"></i> Tolak</button></div>`:''}
+    ${d.status==='Disetujui'?`
+      <div class="divider"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">UPDATE SAAT KEMBALI</div>
+      <div class="grid-2" style="gap:10px">
+        <div class="form-group"><label>KM Akhir</label><input type="number" id="m-km-akhir" placeholder="KM akhir" value="${d.kmAkhir||''}"></div>
+        <div class="form-group"><label>BBM Akhir</label><select id="m-bbm-akhir"><option>1/8</option><option>2/8</option><option>3/8</option><option>4/8 (Setengah)</option><option>5/8</option><option>6/8</option><option>7/8</option><option>Full (8/8)</option></select></div>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="markReturnedWithKm('${d.id}')"><i class="ti ti-truck-return"></i> Konfirmasi Kembali</button>`:''}
+  `;
+  document.getElementById('modal-overlay').style.display='flex';
+}
+
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalBtn();}
+function closeModalBtn(){document.getElementById('modal-overlay').style.display='none';}
+function printFromModal(){if(currentDetail)openPrintWindow(currentDetail);}
+
+async function approveRecord(id){
+  await apiUpdate(id,{status:'Disetujui'});
+  const d=DATA.find(r=>r.id===id);if(d)d.status='Disetujui';
+  renderHistory(DATA);loadDashboard();
+}
+async function rejectRecord(id){
+  await apiUpdate(id,{status:'Ditolak'});
+  const d=DATA.find(r=>r.id===id);if(d)d.status='Ditolak';
+  renderHistory(DATA);loadDashboard();
+}
+async function markReturned(id){
+  await apiUpdate(id,{status:'Sudah Kembali'});
+  const d=DATA.find(r=>r.id===id);if(d)d.status='Sudah Kembali';
+  renderHistory(DATA);loadDashboard();
+}
+async function markReturnedWithKm(id){
+  const kmAkhir=document.getElementById('m-km-akhir').value;
+  const bbmAkhir=document.getElementById('m-bbm-akhir').value;
+  await apiUpdate(id,{status:'Sudah Kembali',kmAkhir,bbmAkhir});
+  const d=DATA.find(r=>r.id===id);if(d){d.status='Sudah Kembali';d.kmAkhir=kmAkhir;d.bbmAkhir=bbmAkhir;}
+  closeModalBtn();renderHistory(DATA);loadDashboard();
+}
+
+// REPORT
+function buildReport(){
+  const data = DATA.length?DATA:getMockData();
+  buildTopBorrowers(data,'report-borrower');
+  const divFreq={};
+  data.forEach(d=>{divFreq[d.divisi]=(divFreq[d.divisi]||0)+1;});
+  buildBarChart('report-divisi',Object.entries(divFreq).sort((a,b)=>b[1]-a[1]),'x');
+  const monthFreq={};
+  data.forEach(d=>{const m=new Date(d.tglPinjam).toLocaleString('id-ID',{month:'short',year:'2-digit'});monthFreq[m]=(monthFreq[m]||0)+1;});
+  buildBarChart('report-monthly',Object.entries(monthFreq),'x');
+  const vFreq={};
+  data.forEach(d=>{vFreq[d.jenis]=(vFreq[d.jenis]||0)+1;});
+  buildBarChart('report-vehicle',Object.entries(vFreq).sort((a,b)=>b[1]-a[1]),'x');
+  const kmPerV={};
+  data.forEach(d=>{if(d.kmAwal&&d.kmAkhir){const km=parseInt(d.kmAkhir)-parseInt(d.kmAwal);if(km>0)kmPerV[d.nopol]=(kmPerV[d.nopol]||0)+km;}});
+  buildBarChart('report-km',Object.entries(kmPerV).sort((a,b)=>b[1]-a[1]),'km');
+}
+
+function buildBarChart(elId,entries,unit){
+  const max=entries[0]?entries[0][1]:1;
+  document.getElementById(elId).innerHTML=entries.length?entries.map(([label,val])=>`
+    <div class="chart-bar-row">
+      <div class="chart-bar-label" title="${label}">${label}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${Math.round(val/max*100)}%"></div></div>
+      <div class="chart-bar-val">${unit==='km'?val.toLocaleString('id-ID')+' km':val+(unit==='x'?'x':'')}</div>
+    </div>`).join(''):'<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">Belum ada data</div>';
+}
+
+// CONFIG
+function saveConfig(){
+  CONFIG={url:document.getElementById('cfg-url').value,sheet:document.getElementById('cfg-sheet').value||'Data'};
+  localStorage.setItem('jpc_config',JSON.stringify(CONFIG));
+  showConfigStatus('Konfigurasi disimpan!','success');
+}
+
+async function testConnection(){
+  if(!CONFIG.url){showConfigStatus('Isi URL terlebih dahulu','error');return;}
+  showConfigStatus('Testing koneksi...','info');
+  try{
+    const r=await fetch(CONFIG.url+'?action=test');
+    const d=await r.json();
+    showConfigStatus('Koneksi berhasil! '+JSON.stringify(d),'success');
+  }catch(e){showConfigStatus('Gagal terhubung: '+e.message,'error');}
+}
+
+function showConfigStatus(msg,type){
+  const el=document.getElementById('config-status');
+  el.innerHTML=`<div class="alert alert-${type}"><i class="ti ti-${type==='success'?'check':'info-circle'}"></i>${msg}</div>`;
+}
+
+function renderVehicleList(){
+  document.getElementById('vehicle-list').innerHTML=vehicles.map((v,i)=>`
+    <div class="tag" style="padding:6px 10px;cursor:default">${v.name} <span style="opacity:.6">${v.nopol}</span> <span onclick="removeVehicle(${i})" style="cursor:pointer;margin-left:4px;color:var(--danger)">×</span></div>`).join('');
+}
+
+function addVehicle(){
+  const name=document.getElementById('new-vehicle-name').value.trim();
+  const nopol=document.getElementById('new-vehicle-nopol').value.trim();
+  if(!name)return;
+  vehicles.push({name,nopol});
+  localStorage.setItem('jpc_vehicles',JSON.stringify(vehicles));
+  renderVehicleList();updateVehicleOptions();
+  document.getElementById('new-vehicle-name').value='';
+  document.getElementById('new-vehicle-nopol').value='';
+}
+
+function removeVehicle(i){
+  vehicles.splice(i,1);
+  localStorage.setItem('jpc_vehicles',JSON.stringify(vehicles));
+  renderVehicleList();updateVehicleOptions();
+}
+
+function updateVehicleOptions(){
+  const sel=document.getElementById('f-jenis');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">Pilih Kendaraan</option>'+vehicles.map(v=>`<option value="${v.name}">${v.name} (${v.nopol})</option>`).join('');
+  sel.value=cur;
+}
+
+// UTILS
+function formatDate(dt){
+  if(!dt)return '-';
+  return new Date(dt).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function badgeClass(status){
+  return {Pending:'badge-pending',Disetujui:'badge-approved','Sudah Kembali':'badge-returned',Ditolak:'badge-rejected'}[status]||'badge-pending';
+}
+
+function showAlert(elId,msg,type){
+  document.getElementById(elId).innerHTML=`<div class="alert alert-${type}"><i class="ti ti-${type==='success'?'check-circle':type==='error'?'alert-circle':'info-circle'}"></i>${msg}</div>`;
+  setTimeout(()=>{document.getElementById(elId).innerHTML='';},5000);
+}
+
+initApp();
+</script>
+</body>
+</html>
